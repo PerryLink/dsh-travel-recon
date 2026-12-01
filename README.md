@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-hero-zh-light.webp" width="100%" alt="dsh-travel-recon 横幅：左侧标题与两行价值句；右侧是对账卡，TRIP-1003 的订单 2 450.00、发票 2 400.00、卡流水 2 400.00 并列，两段分差 Δ1 -50.00 超出 ±0.01 容差、Δ2 0.00 命中，状态 amount_mismatch；卡片下方是 TRIP-1001 与 TRIP-1002 matched、TRIP-1004 card_missing；数据取自 quickstart 合成样例">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-zh-light.webp" width="100%" alt="dsh-travel-recon 横幅：左侧标题与两行价值句；右侧是对账卡，TRIP-1003 的订单 2 450.00、发票 2 400.00、卡流水 2 400.00 并列，两段分差 Δ1 -50.00 超出 ±0.01 容差、Δ2 0.00 命中，状态 amount_mismatch；卡片下方是 TRIP-1001 与 TRIP-1002 matched、TRIP-1004 card_missing；数据取自 quickstart 合成样例">
 </picture>
 
 # dsh-travel-recon
@@ -36,7 +36,7 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 ## 它是什么
 
-![dsh-travel-recon 真实终端运行](docs/assets/dsh-travel-recon-demo.gif)
+![dsh-travel-recon 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -46,8 +46,8 @@ dsh plugin --profile <profile> add dsh-travel-recon
 - **不适合**：需要自动审批、打款或修改报销单的场景；本包只做只读检查与本地导出，不替你批准。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon 结构：三份 CSV（行程 4 行、发票 5 行、卡流水 3 行）由 travel_ingest 按 trip_id 对齐成逐趟对账矩阵，每趟并列订单 / 发票 / 卡流水三列，中间夹着两段带符号分差 Δ1 = 发票 − 订单、Δ2 = 卡流水 − 发票，两段都以 ±0.01 元为界；矩阵结果按四态分派——matched 2 趟进 Matches 表，amount_mismatch（TRIP-1003，Δ1 -50.00）与 card_missing（TRIP-1004，Δ2 -320.00）进例外清单，invoice_missing 0 趟；R1 本地写轨 ingest → match → export 写 exports/travel-ledger.xlsx（Trips / Matches），R0 只读轨 duplicate / policy / reuse / daily_limit 只返回清单；原 CSV 只读、不联网、不调模型">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon 结构：三份 CSV（行程 4 行、发票 5 行、卡流水 3 行）由 travel_ingest 按 trip_id 对齐成逐趟对账矩阵，每趟并列订单 / 发票 / 卡流水三列，中间夹着两段带符号分差 Δ1 = 发票 − 订单、Δ2 = 卡流水 − 发票，两段都以 ±0.01 元为界；矩阵结果按四态分派——matched 2 趟进 Matches 表，amount_mismatch（TRIP-1003，Δ1 -50.00）与 card_missing（TRIP-1004，Δ2 -320.00）进例外清单，invoice_missing 0 趟；R1 本地写轨 ingest → match → export 写 exports/travel-ledger.xlsx（Trips / Matches），R0 只读轨 duplicate / policy / reuse / daily_limit 只返回清单；原 CSV 只读、不联网、不调模型">
 </picture>
 
 ## 三步上手
@@ -147,8 +147,8 @@ quickstart ok
 *Observed from `samples/quickstart/run.mjs` 与金标 `samples/quickstart/expected/result.json`（输入哈希记录在 result.json 内；合成数据，非客户运行）。*
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 真实终端输出：trips=4 inv=5 card=3，matched=2 exceptions=2，quickstart ok">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 真实终端输出：trips=4 inv=5 card=3，matched=2 exceptions=2，quickstart ok">
 </picture>
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与哈希见 `screenshots.json`。*

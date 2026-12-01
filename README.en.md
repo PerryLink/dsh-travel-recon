@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-hero-en-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="dsh-travel-recon banner: title and two value lines on the left; on the right a reconciliation card for TRIP-1003 — order 2,450.00, invoice 2,400.00 and card 2,400.00 side by side, with Δ1 -50.00 outside the ±0.01 band and Δ2 0.00 inside it, state amount_mismatch; below the card, TRIP-1001 and TRIP-1002 matched and TRIP-1004 card_missing; numbers from the synthetic quickstart sample">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="dsh-travel-recon banner: title and two value lines on the left; on the right a reconciliation card for TRIP-1003 — order 2,450.00, invoice 2,400.00 and card 2,400.00 side by side, with Δ1 -50.00 outside the ±0.01 band and Δ2 0.00 inside it, state amount_mismatch; below the card, TRIP-1001 and TRIP-1002 matched and TRIP-1004 card_missing; numbers from the synthetic quickstart sample">
 </picture>
 
 # dsh-travel-recon
@@ -42,11 +42,11 @@ dsh plugin --profile <profile> add dsh-travel-recon
 - **Bad fit**: scenarios that need automatic approval, payment or edits to expense forms; this package only does read-only checks and local export — it does not approve anything for you.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon structure: three CSVs (4 trips, 5 invoices, 3 cards) keyed by trip_id through travel_ingest into a per-trip reconciliation matrix with order / invoice / card columns and two signed gaps in between, Δ1 = invoice - order and Δ2 = card - invoice, both bounded by ±0.01; the matrix dispatches into four states — matched 2 to the Matches sheet, amount_mismatch (TRIP-1003, Δ1 -50.00) and card_missing (TRIP-1004, Δ2 -320.00) to the exception list; the R1 local-write rail ingest → match → export writes exports/travel-ledger.xlsx (Trips / Matches), the R0 read-only rail duplicate / policy / reuse / daily_limit only returns lists; the source CSV stays read-only, with no network and no model call">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon structure: three CSVs (4 trips, 5 invoices, 3 cards) keyed by trip_id through travel_ingest into a per-trip reconciliation matrix with order / invoice / card columns and two signed gaps in between, Δ1 = invoice - order and Δ2 = card - invoice, both bounded by ±0.01; the matrix dispatches into four states — matched 2 to the Matches sheet, amount_mismatch (TRIP-1003, Δ1 -50.00) and card_missing (TRIP-1004, Δ2 -320.00) to the exception list; the R1 local-write rail ingest → match → export writes exports/travel-ledger.xlsx (Trips / Matches), the R0 read-only rail duplicate / policy / reuse / daily_limit only returns lists; the source CSV stays read-only, with no network and no model call">
 </picture>
 
-![dsh-travel-recon: real terminal run](docs/assets/dsh-travel-recon-demo.gif)
+![dsh-travel-recon: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
@@ -147,8 +147,8 @@ quickstart ok
 *Observed from `samples/quickstart/run.mjs` and the gold `samples/quickstart/expected/result.json` (input hashes live in result.json; synthetic data, not a customer run).*
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon real quickstart terminal output: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon real quickstart terminal output: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
 </picture>
 
 *Synthetic sample → gold `samples/quickstart/expected/result.json`; command and hashes in `screenshots.json`.*

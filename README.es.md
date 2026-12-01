@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-hero-en-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="Banner de dsh-travel-recon: a la izquierda el título y dos líneas de valor; a la derecha una tarjeta de conciliación de TRIP-1003 — orden 2 450.00, factura 2 400.00 y tarjeta 2 400.00 en paralelo, con Δ1 -50.00 fuera de la banda ±0.01 y Δ2 0.00 dentro, estado amount_mismatch; bajo la tarjeta, TRIP-1001 y TRIP-1002 matched y TRIP-1004 card_missing; cifras de la muestra sintética del quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="Banner de dsh-travel-recon: a la izquierda el título y dos líneas de valor; a la derecha una tarjeta de conciliación de TRIP-1003 — orden 2 450.00, factura 2 400.00 y tarjeta 2 400.00 en paralelo, con Δ1 -50.00 fuera de la banda ±0.01 y Δ2 0.00 dentro, estado amount_mismatch; bajo la tarjeta, TRIP-1001 y TRIP-1002 matched y TRIP-1004 card_missing; cifras de la muestra sintética del quickstart">
 </picture>
 
 # dsh-travel-recon
@@ -42,11 +42,11 @@ dsh plugin --profile <profile> add dsh-travel-recon
 - **No encaja**: escenarios que necesitan aprobación automática, pago o modificación de hojas de gastos; este paquete solo hace comprobaciones de solo lectura y exportación local, no aprueba nada por ti.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="Estructura de dsh-travel-recon: tres CSV (4 viajes, 5 facturas, 3 tarjetas) alineados por trip_id con travel_ingest en una matriz de conciliación por viaje, con columnas de orden / factura / tarjeta y dos diferencias con signo entre medias, Δ1 = factura - orden y Δ2 = tarjeta - factura, ambas con límite ±0.01; la matriz se reparte en cuatro estados — matched 2 a la hoja Matches, amount_mismatch (TRIP-1003, Δ1 -50.00) y card_missing (TRIP-1004, Δ2 -320.00) a la lista de excepciones; el carril R1 de escritura local ingest → match → export escribe exports/travel-ledger.xlsx (Trips / Matches) y el carril R0 de solo lectura duplicate / policy / reuse / daily_limit solo devuelve listas; el CSV original queda intacto, sin red y sin modelo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="Estructura de dsh-travel-recon: tres CSV (4 viajes, 5 facturas, 3 tarjetas) alineados por trip_id con travel_ingest en una matriz de conciliación por viaje, con columnas de orden / factura / tarjeta y dos diferencias con signo entre medias, Δ1 = factura - orden y Δ2 = tarjeta - factura, ambas con límite ±0.01; la matriz se reparte en cuatro estados — matched 2 a la hoja Matches, amount_mismatch (TRIP-1003, Δ1 -50.00) y card_missing (TRIP-1004, Δ2 -320.00) a la lista de excepciones; el carril R1 de escritura local ingest → match → export escribe exports/travel-ledger.xlsx (Trips / Matches) y el carril R0 de solo lectura duplicate / policy / reuse / daily_limit solo devuelve listas; el CSV original queda intacto, sin red y sin modelo">
 </picture>
 
-![dsh-travel-recon: ejecución real de terminal](docs/assets/dsh-travel-recon-demo.gif)
+![dsh-travel-recon: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
@@ -147,8 +147,8 @@ quickstart ok
 *Observado en `samples/quickstart/run.mjs` y en el patrón `samples/quickstart/expected/result.json` (los hashes de entrada están en result.json; datos sintéticos, no una ejecución de cliente).*
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="Salida real de terminal del quickstart de dsh-travel-recon: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="Salida real de terminal del quickstart de dsh-travel-recon: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
 </picture>
 
 *Ejemplo sintético → patrón `samples/quickstart/expected/result.json`; comando y hashes en `screenshots.json`.*
