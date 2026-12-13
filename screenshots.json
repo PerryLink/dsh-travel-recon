@@ -3,35 +3,40 @@
     "path": "docs/assets/quickstart.png",
     "kind": "quickstart",
     "alt": "dsh-travel-recon quickstart run on the shipped synthetic sample",
-    "caption": "Real run: node samples/quickstart/run.mjs on samples/quickstart/input; output matches samples/quickstart/expected/result.json.",
+    "caption": "Illustrative mockup: rendered from run: node samples/quickstart/run.mjs on samples/quickstart/input; output matches samples/quickstart/expected/result.json.",
     "command": "node samples/quickstart/run.mjs",
     "run_at": "2026-11-02T20:31:15+08:00",
     "output_sha256": "a3a3ca062c41b134fab6c24301af855068b51fe6e476e17ec04b96cf96e0d8c6",
     "log_sha256": "4a8afa9bd6f2fc8fb8516606c8058f51b463023d98c384ebb311e91cef3b3a5e",
-    "log": "docs/assets/quickstart.txt"
+    "log": "docs/assets/quickstart.txt",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-travel-recon-hero.png",
     "kind": "hero",
     "alt": "dsh-travel-recon terminal output",
-    "caption": "Real dsh-travel-recon local test run; 4 tests passed."
+    "caption": "Illustrative mockup: rendered from dsh-travel-recon local test run; 4 tests passed.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-travel-recon-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-travel-recon terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-travel-recon-capability.png",
     "kind": "capability",
     "alt": "dsh-travel-recon real test run",
-    "caption": "Real command: node --test test/reuse.test.mjs — 3 tests passed, 0 failed (cross-trip invoice and card reuse). Run 2026-11-01; the image is rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/reuse.test.mjs — 3 tests passed, 0 failed (cross-trip invoice and card reuse). Run 2026-11-01; the image is rendered from the captured terminal output.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-travel-recon-capability2.png",
     "kind": "capability",
     "alt": "dsh-travel-recon second capability run",
-    "caption": "Real command: node --test test/daily-limit.test.mjs — 2 tests passed, 0 failed (Per-employee, per-day spend against a daily cap.) Run 2026-11-01; rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/daily-limit.test.mjs — 2 tests passed, 0 failed (Per-employee, per-day spend against a daily cap.) Run 2026-11-01; rendered from the captured terminal output.",
+    "illustrative": true
   }
 ]

@@ -36,9 +36,9 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 ## 它是什么
 
-![dsh-travel-recon 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
+![dsh-travel-recon 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-travel-recon` 把差旅行程、发票、卡流水三份 CSV 逐单核对：先导入去重，再按 `trip_id` 做 ±1 分钱的三单匹配，然后把重复报销、金额对不上、缺发票、每日超限的部分单独列成清单，最后导出一份可以直接翻的 xlsx 台账。全程在你自己的机器上跑——不调模型、不联网、不上传，原 CSV 不会被改动。
 
@@ -148,7 +148,7 @@ quickstart ok
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 真实终端输出：trips=4 inv=5 card=3，matched=2 exceptions=2，quickstart ok">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 终端输出示意渲染：trips=4 inv=5 card=3，matched=2 exceptions=2，quickstart ok">
 </picture>
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与哈希见 `screenshots.json`。*
@@ -322,7 +322,7 @@ docs/assets/            README 配图
 cordis.patch.yml        bundle patch（只 insert 本插件一行）
 ```
 
-当前版本 `0.2.6`（与 `package.json` 一致）；测试 `node --test test/*.test.mjs` 全绿（26 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：
+当前版本 `0.2.7`（与 `package.json` 一致）；测试 `node --test test/*.test.mjs` 全绿（26 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：
 
 ```sh
 python scripts/gen-readme-assets.py

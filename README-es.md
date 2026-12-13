@@ -46,9 +46,9 @@ dsh plugin --profile <profile> add dsh-travel-recon
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="Estructura de dsh-travel-recon: tres CSV (4 viajes, 5 facturas, 3 tarjetas) alineados por trip_id con travel_ingest en una matriz de conciliación por viaje, con columnas de orden / factura / tarjeta y dos diferencias con signo entre medias, Δ1 = factura - orden y Δ2 = tarjeta - factura, ambas con límite ±0.01; la matriz se reparte en cuatro estados — matched 2 a la hoja Matches, amount_mismatch (TRIP-1003, Δ1 -50.00) y card_missing (TRIP-1004, Δ2 -320.00) a la lista de excepciones; el carril R1 de escritura local ingest → match → export escribe exports/travel-ledger.xlsx (Trips / Matches) y el carril R0 de solo lectura duplicate / policy / reuse / daily_limit solo devuelve listas; el CSV original queda intacto, sin red y sin modelo">
 </picture>
 
-![dsh-travel-recon: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
+![dsh-travel-recon: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
@@ -125,7 +125,7 @@ Pega esta frase en la sesión:
 
 > Ayúdame a revisar los pedidos, facturas y movimientos de tarjeta de este viaje con el ejemplo incluido y enumera los documentos que no cuadran y los días fuera de límite.
 
-O ejecútalo tú mismo (ejecución real: la captura de abajo sale de este comando):
+O ejecútalo tú mismo (mockup ilustrativo (salida real renderizada): la captura de abajo sale de este comando):
 
 ```sh
 node samples/quickstart/run.mjs
