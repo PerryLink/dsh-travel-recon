@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="Banner de dsh-travel-recon: a la izquierda el título y dos líneas de valor; a la derecha una tarjeta de conciliación de TRIP-1003 — orden 2 450.00, factura 2 400.00 y tarjeta 2 400.00 en paralelo, con Δ1 -50.00 fuera de la banda ±0.01 y Δ2 0.00 dentro, estado amount_mismatch; bajo la tarjeta, TRIP-1001 y TRIP-1002 matched y TRIP-1004 card_missing; cifras de la muestra sintética del quickstart">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-travel-recon: la llamada travel_match expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>travel_match</code> — en el mismo turno el plugin hizo cinco llamadas reales sobre los CSV sintéticos incluidos: <code>travel_ingest</code> (4 viajes / 5 facturas / 3 movimientos de tarjeta), <code>travel_match</code> (2 conciliados, 2 excepciones), <code>travel_policy_check</code> (1 infracción), <code>travel_daily_limit_check</code> (1 día por encima del límite) y <code>travel_duplicate_check</code> (1 duplicado); la tarjeta expandida muestra la salida real <code>match=2 exceptions=2</code>. La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-travel-recon
 
@@ -322,7 +321,9 @@ docs/assets/            imágenes del README
 cordis.patch.yml        patch del bundle (inserta solo la fila de este plugin)
 ```
 
-Versión actual `0.2.7` (coincide con `package.json`); `node --test test/*.test.mjs` pasa en verde (26 casos, 0 fallos). Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se puede repetir:
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-travel-recon-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+
+Versión actual `0.2.8` (coincide con `package.json`); `node --test test/*.test.mjs` pasa en verde (26 casos, 0 fallos). Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se puede repetir:
 
 ```sh
 python scripts/gen-readme-assets.py

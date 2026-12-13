@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-zh-light.webp" width="100%" alt="dsh-travel-recon 横幅：左侧标题与两行价值句；右侧是对账卡，TRIP-1003 的订单 2 450.00、发票 2 400.00、卡流水 2 400.00 并列，两段分差 Δ1 -50.00 超出 ±0.01 容差、Δ2 0.00 命中，状态 amount_mismatch；卡片下方是 TRIP-1001 与 TRIP-1002 matched、TRIP-1004 card_missing；数据取自 quickstart 合成样例">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="dsh-travel-recon 真实工具结果卡片：DeepSeek Harness Web UI 中 travel_match 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>travel_match</code> 工具结果的真实渲染——同一轮里工具在自带合成 CSV 上真实调用了 <code>travel_ingest</code>（行程 4 / 发票 5 / 卡流水 3）、<code>travel_match</code>（三方匹配 2 条通过、2 条异常）、<code>travel_policy_check</code>（1 条超政策）、<code>travel_daily_limit_check</code>（1 天超日限额）与 <code>travel_duplicate_check</code>（1 条重复单据）；展开的卡片显示匹配工具的真实输出 <code>match=2 exceptions=2</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-travel-recon
 
@@ -322,7 +321,9 @@ docs/assets/            README 配图
 cordis.patch.yml        bundle patch（只 insert 本插件一行）
 ```
 
-当前版本 `0.2.7`（与 `package.json` 一致）；测试 `node --test test/*.test.mjs` 全绿（26 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-travel-recon-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+
+当前版本 `0.2.8`（与 `package.json` 一致）；测试 `node --test test/*.test.mjs` 全绿（26 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：
 
 ```sh
 python scripts/gen-readme-assets.py

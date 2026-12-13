@@ -38,5 +38,35 @@
     "alt": "dsh-travel-recon second capability run",
     "caption": "Illustrative mockup: rendered from command: node --test test/daily-limit.test.mjs — 2 tests passed, 0 failed (Per-employee, per-day spend against a daily cap.) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-travel-recon-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-travel-recon real tool-result card: the travel_match call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering a five-call turn over the shipped synthetic trip/invoice/card CSVs — travel_ingest (4 trips / 5 invoices / 3 card transactions), the expanded travel_match card (2 matched, 2 exceptions), travel_policy_check (1 violation), travel_daily_limit_check (1 over-limit day) and travel_duplicate_check (1 duplicate). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:45:59.425Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-vv/toolview-travel-recon-20261213/session.v4.jsonl",
+    "session_id": "toolview-travel-recon-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-vv/scripts/capture-real-v4.mjs <token-url-file> toolview-travel-recon-20261213 travel_match docs/assets/dsh-travel-recon-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"travel_match\"]",
+      "card_state_ok": "[data-tool=\"travel_match\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"travel_match\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 5 real tool calls (travel_ingest → travel_match → travel_policy_check → travel_daily_limit_check → travel_duplicate_check); the capture expands the single [data-tool=\"travel_match\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"travel_match\"; the matching tool takes no parameters, so its input section renders {}",
+      "output section is the tool's real render() text: \"match=2 exceptions=2\"",
+      "the same fixture session contains the real outputs \"ingest trips=4 inv=5 card=3 skipped=0 duplicates=0\", \"policy violations=1\", \"days=3 over=1\" and \"duplicates=1\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "60f0dd5304847dc6bd31ddf8d821a38f164d0d21e3ae41d8c5c84386c45bb154",
+    "image_bytes": 107773
   }
 ]

@@ -38,6 +38,12 @@
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-travel-recon-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `travel_ingest` / `travel_match` / `travel_policy_check` / `travel_daily_limit_check` / `travel_duplicate_check` output on the shipped synthetic samples (4 trips, 5 invoices, 3 card transactions; 2 matched / 2 exceptions; 1 policy violation; 1 over-limit day; 1 duplicate). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.8. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.7] - 2026-12-13
 
 ### Fixed

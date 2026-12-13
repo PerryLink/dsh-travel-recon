@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-hero-en-light.webp" width="100%" alt="dsh-travel-recon बैनर: बाईं ओर शीर्षक और दो मूल्य पंक्तियाँ; दाईं ओर TRIP-1003 का मिलान कार्ड — ऑर्डर 2 450.00, इनवॉइस 2 400.00 और कार्ड 2 400.00 साथ-साथ, Δ1 -50.00 ±0.01 बैंड से बाहर और Δ2 0.00 भीतर, स्थिति amount_mismatch; कार्ड के नीचे TRIP-1001 और TRIP-1002 matched तथा TRIP-1004 card_missing; संख्याएँ quickstart सिंथेटिक नमूने से">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="dsh-travel-recon का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में travel_match कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>travel_match</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में प्लगइन ने शामिल सिंथेटिक CSV पर पाँच वास्तविक कॉलें कीं: <code>travel_ingest</code> (4 यात्राएँ / 5 इनवॉइस / 3 कार्ड लेन-देन), <code>travel_match</code> (2 मिले, 2 अपवाद), <code>travel_policy_check</code> (1 उल्लंघन), <code>travel_daily_limit_check</code> (1 दिन सीमा से अधिक) और <code>travel_duplicate_check</code> (1 दोहराव); खुला कार्ड मिलान टूल का वास्तविक आउटपुट <code>match=2 exceptions=2</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-travel-recon
 
@@ -322,7 +321,9 @@ docs/assets/            README चित्र
 cordis.patch.yml        bundle patch (केवल इस प्लगइन की पंक्ति जोड़ता है)
 ```
 
-वर्तमान वर्ज़न `0.2.7` (`package.json` के अनुरूप); `node --test test/*.test.mjs` हरा है (26 केस, 0 विफल)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से बनते हैं और दोबारा चलाए जा सकते हैं:
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-travel-recon-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+
+वर्तमान वर्ज़न `0.2.8` (`package.json` के अनुरूप); `node --test test/*.test.mjs` हरा है (26 केस, 0 विफल)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से बनते हैं और दोबारा चलाए जा सकते हैं:
 
 ```sh
 python scripts/gen-readme-assets.py
