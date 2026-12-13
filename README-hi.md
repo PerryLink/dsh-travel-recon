@@ -322,7 +322,7 @@ docs/assets/            README चित्र
 cordis.patch.yml        bundle patch (केवल इस प्लगइन की पंक्ति जोड़ता है)
 ```
 
-वर्तमान वर्ज़न `0.2.1` (`package.json` के अनुरूप); `node --test test/*.test.mjs` हरा है (26 केस, 0 विफल)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से बनते हैं और दोबारा चलाए जा सकते हैं:
+वर्तमान वर्ज़न `0.2.7` (`package.json` के अनुरूप); `node --test test/*.test.mjs` हरा है (26 केस, 0 विफल)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से बनते हैं और दोबारा चलाए जा सकते हैं:
 
 ```sh
 python scripts/gen-readme-assets.py

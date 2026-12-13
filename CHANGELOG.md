@@ -40,6 +40,10 @@
 
 ## [0.2.7] - 2026-12-13
 
+### Fixed
+
+- Docs: sync the Spanish, Portuguese and Hindi README version lines with `package.json` (0.2.7); all three still declared 0.2.1.
+
 ### Changed
 
 - Image assets are now labelled as **Illustrative mockup** (frames rendered from real command output, not screenshots): README captions/alt text were corrected, and `capture.json`/`screenshots.json` record the illustrative flag. No code/API change.

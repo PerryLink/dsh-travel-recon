@@ -322,7 +322,7 @@ docs/assets/            imágenes del README
 cordis.patch.yml        patch del bundle (inserta solo la fila de este plugin)
 ```
 
-Versión actual `0.2.1` (coincide con `package.json`); `node --test test/*.test.mjs` pasa en verde (26 casos, 0 fallos). Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se puede repetir:
+Versión actual `0.2.7` (coincide con `package.json`); `node --test test/*.test.mjs` pasa en verde (26 casos, 0 fallos). Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se puede repetir:
 
 ```sh
 python scripts/gen-readme-assets.py
