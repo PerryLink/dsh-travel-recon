@@ -3,8 +3,8 @@
 <rect width="1100" height="660" fill="#ffffff"/>
 <text x="40.0" y="60.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="30.00" font-weight="700" text-anchor="start">dsh-travel-recon</text>
 <text x="40.0" y="88.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="15.00" font-weight="400" text-anchor="start">三份 CSV 逐趟对账：一个 trip_id、两段分差、四态分派</text>
-<rect x="891.0" y="40.0" width="169.0" height="28.0" rx="14.0" fill="#ece7f9" stroke="#4B67B455" stroke-width="1.10"/>
-<text x="975.5" y="58.5" fill="#4B67B4" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle">v0.2.0 · 不联网 · 不调模型</text>
+<rect x="892.9" y="40.0" width="167.1" height="28.0" rx="14.0" fill="#ece7f9" stroke="#4B67B455" stroke-width="1.10"/>
+<text x="976.4" y="58.5" fill="#4B67B4" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle">v0.2.8 · 不联网 · 不调模型</text>
 <line x1="40.0" y1="102.0" x2="1060.0" y2="102.0" stroke="#e3ddf0" stroke-width="1.20" stroke-linecap="round"/>
 <text x="40.0" y="128.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="16.50" font-weight="700" text-anchor="start">① 逐趟对账矩阵 · travel_ingest 按 trip_id 对齐三份 CSV（4 / 5 / 3 行）</text>
 <text x="1060.0" y="128.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="end">两段分差各以 ±0.01 元（1 分）为界</text>
@@ -60,8 +60,8 @@
 <circle cx="625.0" cy="220.0" r="3.4" fill="#177a55"/>
 <text x="810.0" y="208.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="14.50" font-weight="400" text-anchor="end">1 280.00</text>
 <text x="810.0" y="224.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="end">CARD-3001</text>
-<rect x="832.0" y="194.0" width="69.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
-<text x="866.5" y="210.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
+<rect x="832.0" y="194.0" width="70.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
+<text x="867.0" y="210.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
 <text x="832.0" y="231.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">两段分差均 0.00</text>
 <text x="52.0" y="263.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="15.00" font-weight="700" text-anchor="start">TRIP-1002</text>
 <text x="52.0" y="280.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">SZX→HGH</text>
@@ -91,8 +91,8 @@
 <circle cx="625.0" cy="276.0" r="3.4" fill="#177a55"/>
 <text x="810.0" y="264.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="14.50" font-weight="400" text-anchor="end">860.00</text>
 <text x="810.0" y="280.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="end">CARD-3002</text>
-<rect x="832.0" y="250.0" width="69.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
-<text x="866.5" y="266.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
+<rect x="832.0" y="250.0" width="70.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
+<text x="867.0" y="266.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
 <text x="832.0" y="287.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">发票另有 1 条（×2）</text>
 <text x="52.0" y="319.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="15.00" font-weight="700" text-anchor="start">TRIP-1003</text>
 <text x="52.0" y="336.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">PEK→CAN</text>
@@ -120,8 +120,8 @@
 <circle cx="625.0" cy="332.0" r="3.4" fill="#177a55"/>
 <text x="810.0" y="320.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="14.50" font-weight="400" text-anchor="end">2 400.00</text>
 <text x="810.0" y="336.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="end">CARD-3003</text>
-<rect x="832.0" y="306.0" width="125.0" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
-<text x="894.5" y="322.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">amount_mismatch</text>
+<rect x="832.0" y="306.0" width="127.1" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
+<text x="895.6" y="322.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">amount_mismatch</text>
 <text x="832.0" y="343.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">Δ1 超差 -5 000 分</text>
 <text x="52.0" y="375.0" fill="#171820" font-family="Consolas, 'Courier New', monospace" font-size="15.00" font-weight="700" text-anchor="start">TRIP-1004</text>
 <text x="52.0" y="392.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">CTU→XIY</text>
@@ -149,8 +149,8 @@
 <circle cx="597.0" cy="388.0" r="3.4" fill="#b0332b"/>
 <text x="810.0" y="376.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="14.50" font-weight="400" text-anchor="end">—</text>
 <text x="810.0" y="392.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="end">无卡流水</text>
-<rect x="832.0" y="362.0" width="104.0" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
-<text x="884.0" y="378.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">card_missing</text>
+<rect x="832.0" y="362.0" width="105.7" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
+<text x="884.8" y="378.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">card_missing</text>
 <text x="832.0" y="399.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">Δ2 无卡流水 -32 000 分</text>
 <text x="40.0" y="428.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="14.50" font-weight="700" text-anchor="start">② 状态分派 · 每趟只取 1 张发票 + 1 笔卡流水（1:1）</text>
 <text x="1060.0" y="428.0" fill="#8a8fa2" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="end">状态由 travel_match 写入 Matches 表</text>
@@ -167,29 +167,29 @@
 <circle cx="550.0" cy="434.0" r="2.6" fill="#e3ddf0"/>
 <rect x="40.0" y="440.0" width="252.0" height="82.0" rx="14.0" fill="#f8f5fe" stroke="#e3ddf0" stroke-width="1.10"/>
 <rect x="40.0" y="440.0" width="252.0" height="3.0" rx="1.5" fill="#177a55" opacity="0.85"/>
-<rect x="52.0" y="449.0" width="69.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
-<text x="86.5" y="465.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
+<rect x="52.0" y="449.0" width="70.0" height="24.0" rx="12.0" fill="#e4f4ec" stroke="#177a5566" stroke-width="1.10"/>
+<text x="87.0" y="465.7" fill="#177a55" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">matched</text>
 <text x="280.0" y="466.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="14.00" font-weight="700" text-anchor="end">2 趟</text>
 <text x="52.0" y="487.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">TRIP-1001 · TRIP-1002</text>
 <text x="52.0" y="506.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">→ Matches 表 · state=matched</text>
 <rect x="296.0" y="440.0" width="252.0" height="82.0" rx="14.0" fill="#f8f5fe" stroke="#e3ddf0" stroke-width="1.10"/>
 <rect x="296.0" y="440.0" width="252.0" height="3.0" rx="1.5" fill="#b0332b" opacity="0.85"/>
-<rect x="308.0" y="449.0" width="125.0" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
-<text x="370.5" y="465.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">amount_mismatch</text>
+<rect x="308.0" y="449.0" width="127.1" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
+<text x="371.6" y="465.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">amount_mismatch</text>
 <text x="536.0" y="466.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="14.00" font-weight="700" text-anchor="end">1 趟</text>
 <text x="308.0" y="487.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">TRIP-1003 · Δ1 -50.00</text>
 <text x="308.0" y="506.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">→ 例外清单 · 附两段分差</text>
 <rect x="552.0" y="440.0" width="252.0" height="82.0" rx="14.0" fill="#f8f5fe" stroke="#e3ddf0" stroke-width="1.10"/>
 <rect x="552.0" y="440.0" width="252.0" height="3.0" rx="1.5" fill="#b0332b" opacity="0.85"/>
-<rect x="564.0" y="449.0" width="104.0" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
-<text x="616.0" y="465.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">card_missing</text>
+<rect x="564.0" y="449.0" width="105.7" height="24.0" rx="12.0" fill="#fbeae8" stroke="#b0332b66" stroke-width="1.10"/>
+<text x="616.8" y="465.7" fill="#b0332b" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">card_missing</text>
 <text x="792.0" y="466.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="14.00" font-weight="700" text-anchor="end">1 趟</text>
 <text x="564.0" y="487.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">TRIP-1004 · Δ2 -320.00</text>
 <text x="564.0" y="506.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">→ 例外清单 · 补卡流水</text>
 <rect x="808.0" y="440.0" width="252.0" height="82.0" rx="14.0" fill="#f8f5fe" stroke="#e3ddf0" stroke-width="1.10"/>
 <rect x="808.0" y="440.0" width="252.0" height="3.0" rx="1.5" fill="#535a6d" opacity="0.85"/>
-<rect x="820.0" y="449.0" width="125.0" height="24.0" rx="12.0" fill="#f4f0fc" stroke="#e3ddf0" stroke-width="1.10"/>
-<text x="882.5" y="465.7" fill="#535a6d" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">invoice_missing</text>
+<rect x="820.0" y="449.0" width="127.1" height="24.0" rx="12.0" fill="#f4f0fc" stroke="#e3ddf0" stroke-width="1.10"/>
+<text x="883.6" y="465.7" fill="#535a6d" font-family="Consolas, 'Courier New', monospace" font-size="13.00" font-weight="700" text-anchor="middle">invoice_missing</text>
 <text x="1048.0" y="466.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="14.00" font-weight="700" text-anchor="end">0 趟</text>
 <text x="820.0" y="487.0" fill="#8a8fa2" font-family="Consolas, 'Courier New', monospace" font-size="12.00" font-weight="400" text-anchor="start">本次样例未出现</text>
 <text x="820.0" y="506.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="12.00" font-weight="400" text-anchor="start">→ 缺发票时落这里</text>
