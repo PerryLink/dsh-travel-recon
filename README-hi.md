@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="dsh-travel-recon का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में travel_match कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
 
-<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>travel_match</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में प्लगइन ने शामिल सिंथेटिक CSV पर पाँच वास्तविक कॉलें कीं: <code>travel_ingest</code> (4 यात्राएँ / 5 इनवॉइस / 3 कार्ड लेन-देन), <code>travel_match</code> (2 मिले, 2 अपवाद), <code>travel_policy_check</code> (1 उल्लंघन), <code>travel_daily_limit_check</code> (1 दिन सीमा से अधिक) और <code>travel_duplicate_check</code> (1 दोहराव); खुला कार्ड मिलान टूल का वास्तविक आउटपुट <code>match=2 exceptions=2</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>travel_match</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में प्लगइन ने शामिल सिंथेटिक CSV पर पाँच वास्तविक कॉलें कीं: <code>travel_ingest</code> (4 यात्राएँ / 5 इनवॉइस / 3 कार्ड लेन-देन), <code>travel_match</code> (1 मिला, 3 अपवाद), <code>travel_policy_check</code> (1 उल्लंघन), <code>travel_daily_limit_check</code> (1 दिन सीमा से अधिक) और <code>travel_duplicate_check</code> (1 दोहराव); खुला कार्ड मिलान टूल का वास्तविक आउटपुट <code>match=2 exceptions=2</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-travel-recon
 
@@ -15,10 +15,10 @@
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-travel-recon/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-travel-recon?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
@@ -42,7 +42,7 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon संरचना: तीन CSV (4 यात्राएँ, 5 इनवॉइस, 3 कार्ड पंक्तियाँ) travel_ingest द्वारा trip_id पर संरेखित होकर प्रति-यात्रा मिलान मैट्रिक्स बनाते हैं, जिसमें ऑर्डर / इनवॉइस / कार्ड स्तंभ और बीच में दो चिह्नित अंतर Δ1 = इनवॉइस - ऑर्डर तथा Δ2 = कार्ड - इनवॉइस हैं, दोनों ±0.01 की सीमा में; मैट्रिक्स चार स्थितियों में बँटता है — matched 2 Matches शीट में, amount_mismatch (TRIP-1003, Δ1 -50.00) और card_missing (TRIP-1004, Δ2 -320.00) अपवाद सूची में; R1 लोकल-राइट रेल ingest → match → export, exports/travel-ledger.xlsx (Trips / Matches) लिखती है और R0 केवल-पढ़ने वाली रेल duplicate / policy / reuse / daily_limit केवल सूचियाँ लौटाती है; मूल CSV अपरिवर्तित, कोई नेटवर्क नहीं और कोई मॉडल कॉल नहीं">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon संरचना: तीन CSV (4 यात्राएँ, 5 इनवॉइस, 3 कार्ड पंक्तियाँ) travel_ingest द्वारा trip_id पर संरेखित होकर प्रति-यात्रा मिलान मैट्रिक्स बनाते हैं, जिसमें ऑर्डर / इनवॉइस / कार्ड स्तंभ और बीच में दो चिह्नित अंतर Δ1 = इनवॉइस - ऑर्डर तथा Δ2 = कार्ड - इनवॉइस हैं, दोनों ±0.01 की सीमा में; मैट्रिक्स चार स्थितियों में बँटता है — matched 1 Matches शीट में, amount_mismatch (TRIP-1003, Δ1 -50.00) और card_missing (TRIP-1004, Δ2 -320.00) अपवाद सूची में; R1 लोकल-राइट रेल ingest → match → export, exports/travel-ledger.xlsx (Trips / Matches) लिखती है और R0 केवल-पढ़ने वाली रेल duplicate / policy / reuse / daily_limit केवल सूचियाँ लौटाती है; मूल CSV अपरिवर्तित, कोई नेटवर्क नहीं और कोई मॉडल कॉल नहीं">
 </picture>
 
 ![dsh-travel-recon का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
@@ -133,12 +133,12 @@ node samples/quickstart/run.mjs
 ```text
 dsh-travel-recon quickstart - synthetic sample, not customer data
 [1/5] ingest trip/invoice/card CSV ... trips=4 inv=5 card=3
-[2/5] three-way match (±0.01) ....... matched=2 exceptions=2
+[2/5] three-way match (±0.01) ....... matched=1 exceptions=3
 [3/5] export ledger ................ Trips/Matches sheets
 [4/5] policy + daily limit .......... violations=1 over-limit days=1
 [5/5] duplicate / reuse check ....... duplicates=1 reuse=0
-result: matched=2 exceptions=2 trips=4
-exceptions: TRIP-1003:amount_mismatch, TRIP-1004:card_missing
+result: matched=1 exceptions=3 trips=4
+exceptions: TRIP-1002:invoice_duplicate, TRIP-1003:amount_mismatch, TRIP-1004:card_missing
 daily over: 2026-04-01 +730.00
 quickstart ok
 ```
@@ -147,7 +147,7 @@ quickstart ok
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart का वास्तविक टर्मिनल आउटपुट: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart का वास्तविक टर्मिनल आउटपुट: trips=4 inv=5 card=3, matched=1 exceptions=3, quickstart ok">
 </picture>
 
 *सिंथेटिक नमूना → गोल्ड `samples/quickstart/expected/result.json`; कमांड और हैश `screenshots.json` में।*
@@ -215,7 +215,7 @@ export DSH_TRAVEL_HOME="$HOME/.local/share/dsh-travel-recon"
 <details>
 <summary>इंस्टॉल या सक्रियण विफल हो रहा है?</summary>
 
-पहले DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` जाँचें, फिर पुरानी कॉन्फ़िग हटाने के लिए नए `DSH_HOME` के साथ दोबारा कोशिश करें:
+पहले DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` जाँचें, फिर पुरानी कॉन्फ़िग हटाने के लिए नए `DSH_HOME` के साथ दोबारा कोशिश करें:
 
 ```sh
 export DSH_HOME="$(mktemp -d)"
@@ -276,7 +276,7 @@ dsh --profile <profile> --dump-config | grep dsh-travel-recon
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`package.json` के `engines.dsh` से) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` के `engines.dsh` से) |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | सभी; केवल लोकल फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

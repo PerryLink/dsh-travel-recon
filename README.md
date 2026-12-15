@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="dsh-travel-recon 真实工具结果卡片：DeepSeek Harness Web UI 中 travel_match 工具调用展开后的输入参数与真实输出">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>travel_match</code> 工具结果的真实渲染——同一轮里工具在自带合成 CSV 上真实调用了 <code>travel_ingest</code>（行程 4 / 发票 5 / 卡流水 3）、<code>travel_match</code>（三方匹配 2 条通过、2 条异常）、<code>travel_policy_check</code>（1 条超政策）、<code>travel_daily_limit_check</code>（1 天超日限额）与 <code>travel_duplicate_check</code>（1 条重复单据）；展开的卡片显示匹配工具的真实输出 <code>match=2 exceptions=2</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>travel_match</code> 工具结果的真实渲染——同一轮里工具在自带合成 CSV 上真实调用了 <code>travel_ingest</code>（行程 4 / 发票 5 / 卡流水 3）、<code>travel_match</code>（三方匹配 1 条通过、3 条异常）、<code>travel_policy_check</code>（1 条超政策）、<code>travel_daily_limit_check</code>（1 天超日限额）与 <code>travel_duplicate_check</code>（1 条重复单据）；展开的卡片显示匹配工具的真实输出 <code>match=2 exceptions=2</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-travel-recon
 
@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-travel-recon/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-travel-recon?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
@@ -46,7 +46,7 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon 结构：三份 CSV（行程 4 行、发票 5 行、卡流水 3 行）由 travel_ingest 按 trip_id 对齐成逐趟对账矩阵，每趟并列订单 / 发票 / 卡流水三列，中间夹着两段带符号分差 Δ1 = 发票 − 订单、Δ2 = 卡流水 − 发票，两段都以 ±0.01 元为界；矩阵结果按四态分派——matched 2 趟进 Matches 表，amount_mismatch（TRIP-1003，Δ1 -50.00）与 card_missing（TRIP-1004，Δ2 -320.00）进例外清单，invoice_missing 0 趟；R1 本地写轨 ingest → match → export 写 exports/travel-ledger.xlsx（Trips / Matches），R0 只读轨 duplicate / policy / reuse / daily_limit 只返回清单；原 CSV 只读、不联网、不调模型">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon 结构：三份 CSV（行程 4 行、发票 5 行、卡流水 3 行）由 travel_ingest 按 trip_id 对齐成逐趟对账矩阵，每趟并列订单 / 发票 / 卡流水三列，中间夹着两段带符号分差 Δ1 = 发票 − 订单、Δ2 = 卡流水 − 发票，两段都以 ±0.01 元为界；矩阵结果按四态分派——matched 1 趟进 Matches 表，invoice_duplicate（TRIP-1002，Δ1 0.00、Δ2 0.00）与 amount_mismatch（TRIP-1003，Δ1 -50.00）与 card_missing（TRIP-1004，Δ2 -320.00）进例外清单，invoice_missing 0 趟；R1 本地写轨 ingest → match → export 写 exports/travel-ledger.xlsx（Trips / Matches），R0 只读轨 duplicate / policy / reuse / daily_limit 只返回清单；原 CSV 只读、不联网、不调模型">
 </picture>
 
 ## 三步上手
@@ -133,12 +133,12 @@ node samples/quickstart/run.mjs
 ```text
 dsh-travel-recon quickstart - synthetic sample, not customer data
 [1/5] ingest trip/invoice/card CSV ... trips=4 inv=5 card=3
-[2/5] three-way match (±0.01) ....... matched=2 exceptions=2
+[2/5] three-way match (±0.01) ....... matched=1 exceptions=3
 [3/5] export ledger ................ Trips/Matches sheets
 [4/5] policy + daily limit .......... violations=1 over-limit days=1
 [5/5] duplicate / reuse check ....... duplicates=1 reuse=0
-result: matched=2 exceptions=2 trips=4
-exceptions: TRIP-1003:amount_mismatch, TRIP-1004:card_missing
+result: matched=1 exceptions=3 trips=4
+exceptions: TRIP-1002:invoice_duplicate, TRIP-1003:amount_mismatch, TRIP-1004:card_missing
 daily over: 2026-04-01 +730.00
 quickstart ok
 ```
@@ -147,7 +147,7 @@ quickstart ok
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 终端输出示意渲染：trips=4 inv=5 card=3，matched=2 exceptions=2，quickstart ok">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon quickstart 终端输出示意渲染：trips=4 inv=5 card=3，matched=1 exceptions=3，quickstart ok">
 </picture>
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与哈希见 `screenshots.json`。*
@@ -215,7 +215,7 @@ export DSH_TRAVEL_HOME="$HOME/.local/share/dsh-travel-recon"
 <details>
 <summary>装不上或激活失败怎么办？</summary>
 
-先确认 DSH `>=0.2.1-rc.3 <0.4.0`、Node `>=24.9 <25`，再用全新的 `DSH_HOME` 排除旧配置干扰：
+先确认 DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`、Node `>=24.9.0 <25`，再用全新的 `DSH_HOME` 排除旧配置干扰：
 
 ```sh
 export DSH_HOME="$(mktemp -d)"
@@ -276,7 +276,7 @@ dsh --profile <profile> --dump-config | grep dsh-travel-recon
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0`（抄自 `package.json` 的 `engines.dsh`） |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（抄自 `package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25` |
 | 平台 | 全平台；只读写本地文件 |
 | 数据 | 不联网、不调模型、不上传 |

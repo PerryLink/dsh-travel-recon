@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-travel-recon: a chamada travel_match expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>travel_match</code> — no mesmo turno o plugin fez cinco chamadas reais sobre os CSV sintéticos incluídos: <code>travel_ingest</code> (4 viagens / 5 faturas / 3 lançamentos de cartão), <code>travel_match</code> (2 conciliados, 2 exceções), <code>travel_policy_check</code> (1 violação), <code>travel_daily_limit_check</code> (1 dia acima do limite) e <code>travel_duplicate_check</code> (1 duplicado); o cartão expandido mostra a saída real <code>match=2 exceptions=2</code>. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>travel_match</code> — no mesmo turno o plugin fez cinco chamadas reais sobre os CSV sintéticos incluídos: <code>travel_ingest</code> (4 viagens / 5 faturas / 3 lançamentos de cartão), <code>travel_match</code> (1 conciliado, 3 exceções), <code>travel_policy_check</code> (1 violação), <code>travel_daily_limit_check</code> (1 dia acima do limite) e <code>travel_duplicate_check</code> (1 duplicado); o cartão expandido mostra a saída real <code>match=2 exceptions=2</code>. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-travel-recon
 
@@ -15,10 +15,10 @@ Um plugin local de conciliação: três CSV entram, um livro xlsx de duas folhas
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-travel-recon/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-travel-recon?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
@@ -42,7 +42,7 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-travel-recon: três CSV (4 viagens, 5 faturas, 3 cartões) alinhados por trip_id pelo travel_ingest numa matriz de conciliação por viagem, com colunas de ordem / fatura / cartão e duas diferenças com sinal no meio, Δ1 = fatura - ordem e Δ2 = cartão - fatura, ambas limitadas a ±0.01; a matriz distribui-se em quatro estados — matched 2 para a folha Matches, amount_mismatch (TRIP-1003, Δ1 -50.00) e card_missing (TRIP-1004, Δ2 -320.00) para a lista de exceções; a faixa R1 de escrita local ingest → match → export grava exports/travel-ledger.xlsx (Trips / Matches) e a faixa R0 somente leitura duplicate / policy / reuse / daily_limit só devolve listas; o CSV original fica intacto, sem rede e sem modelo">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-travel-recon: três CSV (4 viagens, 5 faturas, 3 cartões) alinhados por trip_id pelo travel_ingest numa matriz de conciliação por viagem, com colunas de ordem / fatura / cartão e duas diferenças com sinal no meio, Δ1 = fatura - ordem e Δ2 = cartão - fatura, ambas limitadas a ±0.01; a matriz distribui-se em quatro estados — matched 1 para a folha Matches, amount_mismatch (TRIP-1003, Δ1 -50.00) e card_missing (TRIP-1004, Δ2 -320.00) para a lista de exceções; a faixa R1 de escrita local ingest → match → export grava exports/travel-ledger.xlsx (Trips / Matches) e a faixa R0 somente leitura duplicate / policy / reuse / daily_limit só devolve listas; o CSV original fica intacto, sem rede e sem modelo">
 </picture>
 
 ![dsh-travel-recon: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
@@ -133,12 +133,12 @@ node samples/quickstart/run.mjs
 ```text
 dsh-travel-recon quickstart - synthetic sample, not customer data
 [1/5] ingest trip/invoice/card CSV ... trips=4 inv=5 card=3
-[2/5] three-way match (±0.01) ....... matched=2 exceptions=2
+[2/5] three-way match (±0.01) ....... matched=1 exceptions=3
 [3/5] export ledger ................ Trips/Matches sheets
 [4/5] policy + daily limit .......... violations=1 over-limit days=1
 [5/5] duplicate / reuse check ....... duplicates=1 reuse=0
-result: matched=2 exceptions=2 trips=4
-exceptions: TRIP-1003:amount_mismatch, TRIP-1004:card_missing
+result: matched=1 exceptions=3 trips=4
+exceptions: TRIP-1002:invoice_duplicate, TRIP-1003:amount_mismatch, TRIP-1004:card_missing
 daily over: 2026-04-01 +730.00
 quickstart ok
 ```
@@ -147,7 +147,7 @@ quickstart ok
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="Saída real de terminal do quickstart do dsh-travel-recon: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="Saída real de terminal do quickstart do dsh-travel-recon: trips=4 inv=5 card=3, matched=1 exceptions=3, quickstart ok">
 </picture>
 
 *Exemplo sintético → gabarito `samples/quickstart/expected/result.json`; comando e hashes em `screenshots.json`.*
@@ -215,7 +215,7 @@ export DSH_TRAVEL_HOME="$HOME/.local/share/dsh-travel-recon"
 <details>
 <summary>A instalação ou ativação falha — e agora?</summary>
 
-Confirme DSH `>=0.2.1-rc.3 <0.4.0` e Node `>=24.9 <25`, e tente de novo com um `DSH_HOME` novo para descartar configuração antiga:
+Confirme DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` e Node `>=24.9.0 <25`, e tente de novo com um `DSH_HOME` novo para descartar configuração antiga:
 
 ```sh
 export DSH_HOME="$(mktemp -d)"
@@ -276,7 +276,7 @@ Dá para rodar localmente, mas o pacote é alpha e só foi validado com dados si
 
 | Superfície | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (de `engines.dsh` em `package.json`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (de `engines.dsh` em `package.json`) |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; apenas arquivos locais |
 | Dados | Sem rede, sem chamada ao modelo, sem upload |

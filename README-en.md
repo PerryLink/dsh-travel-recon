@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-tool-card-2026-12-13.png" width="100%" alt="dsh-travel-recon real tool-result card: the travel_match call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
 
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>travel_match</code> tool result — in the same turn the plugin made five real calls on the shipped synthetic CSVs: <code>travel_ingest</code> (4 trips / 5 invoices / 3 card transactions), <code>travel_match</code> (2 matched, 2 exceptions), <code>travel_policy_check</code> (1 violation), <code>travel_daily_limit_check</code> (1 over-limit day) and <code>travel_duplicate_check</code> (1 duplicate); the expanded card shows the matching tool's real output <code>match=2 exceptions=2</code>. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>travel_match</code> tool result — in the same turn the plugin made five real calls on the shipped synthetic CSVs: <code>travel_ingest</code> (4 trips / 5 invoices / 3 card transactions), <code>travel_match</code> (1 matched, 3 exceptions), <code>travel_policy_check</code> (1 violation), <code>travel_daily_limit_check</code> (1 over-limit day) and <code>travel_duplicate_check</code> (1 duplicate); the expanded card shows the matching tool's real output <code>match=2 exceptions=2</code>. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-travel-recon
 
@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-travel-recon/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-travel-recon?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-travel-recon/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-travel-recon?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-travel-recon)
@@ -42,7 +42,7 @@ dsh plugin --profile <profile> add dsh-travel-recon
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon structure: three CSVs (4 trips, 5 invoices, 3 cards) keyed by trip_id through travel_ingest into a per-trip reconciliation matrix with order / invoice / card columns and two signed gaps in between, Δ1 = invoice - order and Δ2 = card - invoice, both bounded by ±0.01; the matrix dispatches into four states — matched 2 to the Matches sheet, amount_mismatch (TRIP-1003, Δ1 -50.00) and card_missing (TRIP-1004, Δ2 -320.00) to the exception list; the R1 local-write rail ingest → match → export writes exports/travel-ledger.xlsx (Trips / Matches), the R0 read-only rail duplicate / policy / reuse / daily_limit only returns lists; the source CSV stays read-only, with no network and no model call">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-flow-v5-light.svg" width="100%" alt="dsh-travel-recon structure: three CSVs (4 trips, 5 invoices, 3 cards) keyed by trip_id through travel_ingest into a per-trip reconciliation matrix with order / invoice / card columns and two signed gaps in between, Δ1 = invoice - order and Δ2 = card - invoice, both bounded by ±0.01; the matrix dispatches into four states — matched 1 to the Matches sheet, amount_mismatch (TRIP-1003, Δ1 -50.00) and card_missing (TRIP-1004, Δ2 -320.00) to the exception list; the R1 local-write rail ingest → match → export writes exports/travel-ledger.xlsx (Trips / Matches), the R0 read-only rail duplicate / policy / reuse / daily_limit only returns lists; the source CSV stays read-only, with no network and no model call">
 </picture>
 
 ![dsh-travel-recon: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-demo.gif)
@@ -133,12 +133,12 @@ node samples/quickstart/run.mjs
 ```text
 dsh-travel-recon quickstart - synthetic sample, not customer data
 [1/5] ingest trip/invoice/card CSV ... trips=4 inv=5 card=3
-[2/5] three-way match (±0.01) ....... matched=2 exceptions=2
+[2/5] three-way match (±0.01) ....... matched=1 exceptions=3
 [3/5] export ledger ................ Trips/Matches sheets
 [4/5] policy + daily limit .......... violations=1 over-limit days=1
 [5/5] duplicate / reuse check ....... duplicates=1 reuse=0
-result: matched=2 exceptions=2 trips=4
-exceptions: TRIP-1003:amount_mismatch, TRIP-1004:card_missing
+result: matched=1 exceptions=3 trips=4
+exceptions: TRIP-1002:invoice_duplicate, TRIP-1003:amount_mismatch, TRIP-1004:card_missing
 daily over: 2026-04-01 +730.00
 quickstart ok
 ```
@@ -147,7 +147,7 @@ quickstart ok
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon real quickstart terminal output: trips=4 inv=5 card=3, matched=2 exceptions=2, quickstart ok">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-travel-recon/main/docs/assets/dsh-travel-recon-quickstart-light.webp" width="100%" alt="dsh-travel-recon real quickstart terminal output: trips=4 inv=5 card=3, matched=1 exceptions=3, quickstart ok">
 </picture>
 
 *Synthetic sample → gold `samples/quickstart/expected/result.json`; command and hashes in `screenshots.json`.*
@@ -215,7 +215,7 @@ export DSH_TRAVEL_HOME="$HOME/.local/share/dsh-travel-recon"
 <details>
 <summary>Installation or activation fails — what now?</summary>
 
-Check DSH `>=0.2.1-rc.3 <0.4.0` and Node `>=24.9 <25`, then retry with a fresh `DSH_HOME` to rule out stale config:
+Check DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` and Node `>=24.9.0 <25`, then retry with a fresh `DSH_HOME` to rule out stale config:
 
 ```sh
 export DSH_HOME="$(mktemp -d)"
@@ -276,7 +276,7 @@ You can run it locally, but this package is alpha and has only been validated on
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (from `package.json` `engines.dsh`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (from `package.json` `engines.dsh`) |
 | Node | `>=24.9.0 <25` |
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |

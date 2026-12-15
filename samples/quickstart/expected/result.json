@@ -9,9 +9,15 @@
     "duplicate_trips": 0
   },
   "match": {
-    "matched": 2,
-    "exceptions": 2,
+    "matched": 1,
+    "exceptions": 3,
     "exception_detail": [
+      {
+        "trip_id": "TRIP-1002",
+        "reason": "invoice_duplicate",
+        "trip_delta_cents": 0,
+        "invoice_delta_cents": 0
+      },
       {
         "trip_id": "TRIP-1003",
         "reason": "amount_mismatch",
