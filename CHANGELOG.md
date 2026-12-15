@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.9] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups, asset refresh, and release metadata alignment; DSH 0.3.x compatibility documentation.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -35,8 +43,6 @@
 ### Added
 
 - `travel_daily_limit_check`: per-employee, per-day spend against a daily cap, reporting every over-limit day with its overage. Read-only. Verified by `node --test test/*.test.mjs` (9/9).
-
-## [Unreleased]
 
 ## [0.2.8] - 2026-12-13
 
