@@ -1,9 +1,9 @@
 req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted
-SKU-15-A01,行程解析,20/20,20,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A02,三方匹配,20/20,20,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A03,重复行程,0,0,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A04,台账 sheet,2,2,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A05,重复发票检测,1,1,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A06,跨行程重复报销,1,1,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
-SKU-15-A07,每日限额超标,1,1,scripts/acceptance.mjs,b49f0ceafc7f424deb6bc628b8f8ece398cc71faa1405ac99bee079cb9b4928a,true,public/synthetic,false
+SKU-15-A01,行程解析,20/20,20,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A02,三方匹配,20/20,20,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A03,重复行程,0,0,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A04,台账 sheet,2,2,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A05,重复发票检测,1,1,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A06,跨行程重复报销,1,1,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
+SKU-15-A07,每日限额超标,1,1,scripts/acceptance.mjs,423fcb6f5053180bc86bc2beaaef8fda72f973038aaf2d34d35aa3c965c504d8,true,public/synthetic,false
 PS1-QS01,quickstart 样例与金标一致,1/1,1,scripts/acceptance.mjs,a6cf0cf87f8268b67c8da996993ccfea2269e25ec2b58b890670f5bd471df743,true,synthetic/quickstart,true

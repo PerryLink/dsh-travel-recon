@@ -71,7 +71,7 @@ dsh plugin add dsh-travel-recon
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · 需宿主 `tools` 与 `storageDomain` 服务
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 需宿主 `tools` 与 `storageDomain` 服务
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

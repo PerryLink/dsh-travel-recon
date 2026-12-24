@@ -71,7 +71,7 @@ Nenhum arquivo de configuração é necessário. Defina `DSH_TRAVEL_HOME` para s
 ## Compatibilidade
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Requer serviços do host `tools` e `storageDomain`
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Requer serviços do host `tools` e `storageDomain`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
