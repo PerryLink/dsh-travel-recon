@@ -71,7 +71,7 @@ No configuration file is required. Set `DSH_TRAVEL_HOME` to override the default
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Requires host `tools` and `storageDomain` services
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · Requires host `tools` and `storageDomain` services
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
