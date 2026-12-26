@@ -17,7 +17,7 @@
 ### 1. 安装插件
 
 ```bash
-dsh plugin add dsh-travel-recon
+dsh plugin --profile <name> add dsh-travel-recon
 ```
 
 ### 2. 使用自带样例试跑
@@ -27,6 +27,8 @@ dsh plugin add dsh-travel-recon
 > 帮我用自带样例核对这趟差旅的订单、发票和卡流水，列出对不上的单据和超标的天数。
 
 插件将读取自带样例目录 `samples/quickstart/input` 下的行程、发票与卡流水 CSV，完成三单匹配与差标核查，并可将对账台账导出至 `$DSH_HOME/storages/dsh-travel-recon/exports/travel-ledger.xlsx`。
+
+> **Windows CSV 编码提示**：从 Excel 或 WPS 导出行程、发票或卡流水 CSV 时，请选择 **CSV UTF-8（逗号分隔）** 以防中文字段乱码。
 
 ![dsh-travel-recon 快速上手示例](docs/assets/quickstart.png)
 

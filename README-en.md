@@ -17,8 +17,15 @@ Travel order, invoice, and corporate-card ingest, deduplication, three-way match
 ### 1. Install the plugin
 
 ```bash
-dsh plugin add dsh-travel-recon
+dsh plugin --profile <name> add dsh-travel-recon
 ```
+
+### Try this first after install
+
+> 帮我用自带样例核对这趟差旅的订单、发票和卡流水，列出对不上的单据和超标的天数。
+
+*(Bundled sample: `samples/quickstart/input`)*
+
 
 ### 2. Run with the bundled sample
 
@@ -27,6 +34,8 @@ Ask DeepSeek Harness in chat:
 > Reconcile the bundled travel trips, invoices, and card transactions, and list mismatched receipts and days exceeding the daily limit.
 
 The plugin reads the sample CSVs under `samples/quickstart/input`, runs three-way matching and policy checks, and can export the ledger to `$DSH_HOME/storages/dsh-travel-recon/exports/travel-ledger.xlsx`.
+
+> **Windows CSV encoding tip**: When exporting trip, invoice, or card CSVs from Excel or WPS on Windows, save as **CSV UTF-8 (Comma delimited)** to avoid garbled characters.
 
 ![dsh-travel-recon quickstart example](docs/assets/quickstart.png)
 

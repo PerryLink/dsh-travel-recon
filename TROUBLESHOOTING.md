@@ -29,6 +29,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-travel-recon
 dsh --profile <profile> --dump-config | grep dsh-travel-recon
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-travel-recon
 ```
 
 ## 自己复现
