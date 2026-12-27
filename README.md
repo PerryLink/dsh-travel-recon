@@ -8,6 +8,11 @@
 
 ![dsh-travel-recon 工具卡片](docs/assets/dsh-travel-recon-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 帮我用自带样例核对这趟差旅的订单、发票和卡流水，列出对不上的单据和超标的天数。
+
 ## 简介
 
 `dsh-travel-recon` 是面向企业财务报销与差旅审计的 DeepSeek Harness（DSH）本地对账插件。它以 `trip_id` 为核心主键，将差旅订单、发票明细与企业卡消费流水导入本地存储，自动执行三单匹配、重复报销与跨行程单据复用排查、单笔差标与按日限额核查，并导出包含 `Trips` 与 `Matches` 双工作表的 Excel 审计台账。
@@ -31,6 +36,11 @@ dsh plugin --profile <name> add dsh-travel-recon
 > **Windows CSV 编码提示**：从 Excel 或 WPS 导出行程、发票或卡流水 CSV 时，请选择 **CSV UTF-8（逗号分隔）** 以防中文字段乱码。
 
 ![dsh-travel-recon 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -73,7 +83,7 @@ dsh plugin --profile <name> add dsh-travel-recon
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 需宿主 `tools` 与 `storageDomain` 服务
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 需宿主 `tools` 与 `storageDomain` 服务
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
